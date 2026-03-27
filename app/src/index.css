@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0B0B0D;
+  --background-secondary: #111114;
+  --accent: #00F0A8;
+  --text-primary: #F4F6FA;
+  --text-secondary: #A7ACB8;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#0B0B0D] text-[#F4F6FA] antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  
+  code, pre, .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .text-accent {
+    color: var(--accent);
+  }
+  
+  .bg-accent {
+    background-color: var(--accent);
+  }
+  
+  .border-accent {
+    border-color: var(--accent);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, var(--accent) 0%, #00c48c 100%);
+  }
+  
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  
+  .glow-accent {
+    box-shadow: 0 0 40px rgba(0, 240, 168, 0.15);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 240, 168, 0.3);
+  }
+  
+  .sunburst {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.03) 5deg,
+      transparent 10deg,
+      rgba(255, 255, 255, 0.03) 15deg,
+      transparent 20deg,
+      rgba(255, 255, 255, 0.03) 25deg,
+      transparent 30deg,
+      rgba(255, 255, 255, 0.03) 35deg,
+      transparent 40deg,
+      rgba(255, 255, 255, 0.03) 45deg,
+      transparent 50deg,
+      rgba(255, 255, 255, 0.03) 55deg,
+      transparent 60deg,
+      rgba(255, 255, 255, 0.03) 65deg,
+      transparent 70deg,
+      rgba(255, 255, 255, 0.03) 75deg,
+      transparent 80deg,
+      rgba(255, 255, 255, 0.03) 85deg,
+      transparent 90deg,
+      rgba(255, 255, 255, 0.03) 95deg,
+      transparent 100deg,
+      rgba(255, 255, 255, 0.03) 105deg,
+      transparent 110deg,
+      rgba(255, 255, 255, 0.03) 115deg,
+      transparent 120deg,
+      rgba(255, 255, 255, 0.03) 125deg,
+      transparent 130deg,
+      rgba(255, 255, 255, 0.03) 135deg,
+      transparent 140deg,
+      rgba(255, 255, 255, 0.03) 145deg,
+      transparent 150deg,
+      rgba(255, 255, 255, 0.03) 155deg,
+      transparent 160deg,
+      rgba(255, 255, 255, 0.03) 165deg,
+      transparent 170deg,
+      rgba(255, 255, 255, 0.03) 175deg,
+      transparent 180deg,
+      rgba(255, 255, 255, 0.03) 185deg,
+      transparent 190deg,
+      rgba(255, 255, 255, 0.03) 195deg,
+      transparent 200deg,
+      rgba(255, 255, 255, 0.03) 205deg,
+      transparent 210deg,
+      rgba(255, 255, 255, 0.03) 215deg,
+      transparent 220deg,
+      rgba(255, 255, 255, 0.03) 225deg,
+      transparent 230deg,
+      rgba(255, 255, 255, 0.03) 235deg,
+      transparent 240deg,
+      rgba(255, 255, 255, 0.03) 245deg,
+      transparent 250deg,
+      rgba(255, 255, 255, 0.03) 255deg,
+      transparent 260deg,
+      rgba(255, 255, 255, 0.03) 265deg,
+      transparent 270deg,
+      rgba(255, 255, 255, 0.03) 275deg,
+      transparent 280deg,
+      rgba(255, 255, 255, 0.03) 285deg,
+      transparent 290deg,
+      rgba(255, 255, 255, 0.03) 295deg,
+      transparent 300deg,
+      rgba(255, 255, 255, 0.03) 305deg,
+      transparent 310deg,
+      rgba(255, 255, 255, 0.03) 315deg,
+      transparent 320deg,
+      rgba(255, 255, 255, 0.03) 325deg,
+      transparent 330deg,
+      rgba(255, 255, 255, 0.03) 335deg,
+      transparent 340deg,
+      rgba(255, 255, 255, 0.03) 345deg,
+      transparent 350deg,
+      rgba(255, 255, 255, 0.03) 355deg,
+      transparent 360deg
+    );
+  }
+  
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  .animate-rotate-slow {
+    animation: rotate-slow 60s linear infinite;
+  }
+  
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 240, 168, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(0, 240, 168, 0.4); }
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out forwards;
+  }
+  
+  @keyframes slide-up {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.4s ease-out forwards;
+  }
+  
+  @keyframes scale-in {
+    from { 
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .progress-bar-fill {
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-lift {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 240, 168, 0.35);
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-accent text-[#0B0B0D] font-semibold rounded-lg transition-all duration-200;
+  }
+  
+  .btn-primary:hover {
+    @apply scale-[1.02] -translate-y-0.5;
+    box-shadow: 0 8px 30px rgba(0, 240, 168, 0.3);
+  }
+  
+  .btn-outline {
+    @apply px-6 py-3 border border-accent text-accent font-semibold rounded-lg transition-all duration-200;
+  }
+  
+  .btn-outline:hover {
+    @apply bg-accent/10;
+  }
+  
+  .status-pending {
+    @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+  }
+  
+  .status-approved {
+    @apply bg-accent/20 text-accent border border-accent/30;
+  }
+  
+  .status-paid {
+    @apply bg-blue-500/20 text-blue-400 border border-blue-500/30;
+  }
+  
+  .status-rejected {
+    @apply bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+  
+  .locked-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 bg-accent/20 text-accent text-xs font-medium rounded-full border border-accent/30;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Custom selection color */
+::selection {
+  background: rgba(0, 240, 168, 0.3);
+  color: #F4F6FA;
+}
